@@ -1,0 +1,1838 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Domaine — Curated Luxury Real Estate</title>
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="alternate icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23111110'/%3E%3Crect x='9' y='8' width='3.2' height='16' rx='1' fill='%23C4EF3D'/%3E%3Cpath d='M12 8h3c5 0 8 3.2 8 8s-3 8-8 8h-3V8z' fill='%23C4EF3D'/%3E%3Cpath d='M12.5 11h2.3c2.8 0 4.5 1.8 4.5 5s-1.7 5-4.5 5h-2.3V11z' fill='%23111110'/%3E%3C/svg%3E">
+  <meta name="theme-color" content="#111110">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@200;400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    /* ── TOKENS ── */
+    :root {
+      --dark:       #111110;
+      --dark-2:     #1A1A18;
+      --dark-3:     #242422;
+      --light:      #F7F7F5;
+      --light-2:    #EBEBEA;
+      --white:      #FFFFFF;
+      --green:      #C4EF3D;
+      --green-dark: #A8CF2E;
+      --green-light:#D6F56E;
+      --green-bg:   rgba(196,239,61,0.12);
+      --text-dark:  #111110;
+      --text-body:  #444440;
+      --text-muted: #888884;
+      --text-light: #FFFFFF;
+      --text-light2:#C8C8C4;
+      --border-dark:#2E2E2C;
+      --border-light:#DDDDD8;
+      --radius-sm:  6px;
+      --radius:     10px;
+      --radius-lg:  20px;
+      --shadow-sm:  0 1px 4px rgba(0,0,0,.06), 0 4px 16px rgba(0,0,0,.06);
+      --shadow:     0 2px 8px rgba(0,0,0,.08), 0 8px 32px rgba(0,0,0,.08);
+      --shadow-lg:  0 4px 16px rgba(0,0,0,.10), 0 16px 48px rgba(0,0,0,.12);
+    }
+
+    /* ── RESET ── */
+    *, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
+    html { scroll-behavior:smooth; }
+    body { font-family:'Manrope',sans-serif; -webkit-font-smoothing:antialiased; line-height:1.6; }
+    img  { display:block; max-width:100%; }
+    a    { text-decoration:none; color:inherit; }
+
+    /* ── LAYOUT ── */
+    .container   { max-width:1280px; margin:0 auto; padding:0 2rem; }
+    .section-pad { padding:80px 0; }
+    .section-pad-lg { padding:100px 0; }
+
+    /* ── TYPOGRAPHY ── */
+    .eyebrow {
+      display:inline-block;
+      align-self:flex-start;
+      font-size:.72rem; font-weight:700; letter-spacing:.14em; text-transform:uppercase;
+      padding:.3rem .95rem; border-radius:20px; margin-bottom:1rem;
+      /* iOS dark glass — for light section backgrounds */
+      background: rgba(17,17,16,0.07);
+      backdrop-filter: blur(24px) saturate(180%);
+      -webkit-backdrop-filter: blur(24px) saturate(180%);
+      border: 1px solid rgba(17,17,16,0.11);
+      color: var(--text-dark);
+      box-shadow: 0 1px 6px rgba(0,0,0,0.05), inset 0 1px 0 rgba(255,255,255,0.65);
+    }
+    /* iOS white glass — for dark section backgrounds */
+    .eyebrow-dark {
+      background: rgba(255,255,255,0.12);
+      border-color: rgba(255,255,255,0.20);
+      color: rgba(255,255,255,0.92);
+      box-shadow: 0 2px 12px rgba(0,0,0,0.12), inset 0 1px 0 rgba(255,255,255,0.20);
+    }
+    h1,h2,h3,h4 { font-family:'Manrope',sans-serif; line-height:1.1; }
+    .h1 { font-size:clamp(2.6rem,5.5vw,4.2rem); font-weight:800; }
+    .h2 { font-size:clamp(2rem,4vw,3rem); font-weight:800; }
+    .h3 { font-size:1.25rem; font-weight:700; }
+    .h4 { font-size:1rem; font-weight:700; }
+    .lead { font-size:1.05rem; line-height:1.75; }
+
+    /* ── BADGES ── */
+    .badge {
+      display:inline-flex; align-items:center; gap:.35rem;
+      font-size:.7rem; font-weight:700; letter-spacing:.1em; text-transform:uppercase;
+      padding:.3rem .95rem; border-radius:20px;
+    }
+    /* iOS white glass badge — for dark photo/video backgrounds */
+    .badge-glass {
+      background: rgba(255,255,255,0.12);
+      backdrop-filter: blur(24px) saturate(180%);
+      -webkit-backdrop-filter: blur(24px) saturate(180%);
+      border: 1px solid rgba(255,255,255,0.20);
+      color: rgba(255,255,255,0.92);
+      box-shadow: 0 2px 12px rgba(0,0,0,0.12), inset 0 1px 0 rgba(255,255,255,0.20);
+    }
+    .badge-outline { border:1px solid var(--green); color:var(--green); }
+    .badge-dark-outline { border:1px solid var(--border-dark); color:var(--text-light2); }
+
+    /* ── BUTTONS ── */
+    .btn {
+      display:inline-flex; align-items:center; gap:.55rem;
+      font-family:'Manrope',sans-serif; font-size:.85rem; font-weight:700;
+      letter-spacing:.04em; border:none; cursor:pointer;
+      padding:.85rem 2rem; border-radius:50px;
+      transition:background .2s, transform .15s, box-shadow .2s;
+      text-decoration:none;
+    }
+    .btn:active { transform:scale(.98); }
+    .btn-green  { background:var(--green); color:var(--dark); }
+    .btn-green:hover { background:var(--green-dark); box-shadow:0 4px 20px rgba(196,239,61,.40); }
+    .btn-outline { background:transparent; color:#fff; border:1.5px solid rgba(255,255,255,.35); }
+    .btn-outline:hover { border-color:#fff; }
+    .btn-outline-dark { background:transparent; color:var(--text-dark); border:1.5px solid var(--border-light); }
+    .btn-outline-dark:hover { border-color:var(--text-dark); }
+    .btn-sm { padding:.6rem 1.4rem; font-size:.78rem; }
+    .btn-lg { padding:1rem 2.5rem; font-size:.9rem; }
+
+    /* ── DIVIDERS ── */
+    .divider { width:100%; height:1px; background:var(--border-dark); }
+    .divider-light { background:var(--border-light); }
+
+
+    /* ═══════════════════════════════════════════
+       HEADER
+    ═══════════════════════════════════════════ */
+    .header {
+      position:fixed; top:0; left:0; right:0; z-index:200;
+      background:transparent;
+      transition:background .35s, box-shadow .35s;
+    }
+    .header.scrolled { background:rgba(17,17,16,.96); backdrop-filter:blur(20px); box-shadow:0 1px 0 var(--border-dark); }
+    .header-inner {
+      max-width:1280px; margin:0 auto; padding:0 2rem;
+      height:68px; display:flex; align-items:center; justify-content:space-between; gap:2rem;
+      overflow:visible;
+    }
+    .logo { font-size:1.4rem; font-weight:800; letter-spacing:-.02em; color:#fff; }
+    .logo span { color:var(--green); }
+    .header-nav { display:flex; align-items:center; gap:2rem; }
+    .header-nav a { font-size:.8rem; font-weight:600; color:rgba(255,255,255,.65); transition:color .2s; }
+    .header-nav a:hover { color:#fff; }
+
+    /* ═══════════════════════════════════════════
+       01 · HERO  (dark)
+    ═══════════════════════════════════════════ */
+    .hero {
+      height:100dvh; position:sticky; top:0; z-index:1;
+      display:flex; flex-direction:column; justify-content:flex-end;
+      padding-bottom:6rem; background:var(--dark); overflow:hidden;
+    }
+    .hero-bg {
+      position:absolute; inset:0; overflow:hidden;
+    }
+    .hero-video {
+      position:absolute; inset:0;
+      width:100%; height:100%;
+      object-fit:cover; object-position:center 8%;
+      pointer-events:none;
+      transition: opacity 0.15s linear;
+    }
+    .hero-overlay {
+      position:absolute; inset:0;
+      background: linear-gradient(165deg,rgba(17,17,16,.45) 0%,rgba(17,17,16,.10) 40%,rgba(17,17,16,.72) 75%,rgba(17,17,16,.97) 100%);
+    }
+    .hero-content { position:relative; z-index:2; }
+    .hero-content .container { display:flex; flex-direction:column; }
+    .hero-pre {
+      display:flex; align-items:center; gap:.75rem; margin-bottom:1.5rem;
+    }
+    .hero-label { font-size:.75rem; font-weight:600; color:rgba(255,255,255,.55); letter-spacing:.05em; line-height:1; }
+    .hero-title { color:#fff; margin-bottom:1.25rem; max-width:17ch; }
+    .hero-title em { font-style:normal; color:var(--green); }
+    .hero-sub { color:rgba(255,255,255,.62); max-width:48ch; margin-bottom:2.5rem; font-size:1rem; line-height:1.75; }
+
+    /* Search bar — iOS glassmorphism */
+    .search-bar {
+      background: rgba(12,12,11,0.52);
+      backdrop-filter: blur(28px) saturate(180%);
+      -webkit-backdrop-filter: blur(28px) saturate(180%);
+      border: 1px solid rgba(255,255,255,0.13);
+      border-radius: 20px;
+      padding: .5rem .5rem .5rem 0;
+      display:flex; align-items:stretch; max-width:960px;
+      box-shadow: 0 8px 40px rgba(0,0,0,0.40), inset 0 1px 0 rgba(255,255,255,0.09);
+      overflow:visible;
+    }
+    .search-field { display:flex; flex-direction:column; padding:.75rem 1.5rem; border-right:1px solid rgba(255,255,255,0.08); flex:1; min-width:0; }
+    .search-field:last-of-type { border-right:none; }
+    .search-label { font-size:.58rem; font-weight:700; letter-spacing:.14em; text-transform:uppercase; color:var(--green); margin-bottom:.22rem; }
+    .search-input, .search-select {
+      background:transparent; border:none; outline:none;
+      font-family:'Manrope',sans-serif; font-size:.88rem; font-weight:500; color:#fff; width:100%;
+    }
+    .search-input::placeholder { color:rgba(255,255,255,.3); }
+    .search-select { cursor:pointer; -webkit-appearance:none; }
+    .search-select option { background:#1e1e1c; }
+    .search-cta { margin-left:.5rem; display:flex; align-items:center; overflow:visible; }
+
+    /* value-props is the first section to slide over the sticky metrics */
+    .value-props {
+      position:relative; z-index:3;
+      border-radius:22px 22px 0 0;
+      box-shadow: 0 -24px 60px rgba(0,0,0,0.50), 0 -1px 0 rgba(255,255,255,0.04);
+    }
+    /* All following sections stack above metrics as well */
+    .featured, .insights, .how, .testimonials, .cta-section, footer {
+      position:relative; z-index:3;
+    }
+
+    /* metrics strip CSS removed */
+
+
+    /* ═══════════════════════════════════════════
+       04 · VALUE PROPS  (dark)
+    ═══════════════════════════════════════════ */
+    .value-props { background:var(--dark); }
+    .value-props-header { display:flex; flex-direction:column; margin-bottom:2.5rem; }
+    .value-props-header .h2 { color:#fff; max-width:22ch; }
+    .value-props-sub { font-size:.9rem; color:var(--text-light2); max-width:40ch; line-height:1.75; }
+
+    /* ── BENTO GRID ── */
+    .vp-bento {
+      display:grid;
+      grid-template-columns:repeat(3,1fr);
+      grid-template-rows:320px 320px;
+      gap:12px;
+    }
+    .vp-bc {
+      border-radius:20px; overflow:hidden; position:relative;
+      display:flex; flex-direction:column; justify-content:flex-end;
+      padding:2.2rem 2rem 2rem; cursor:default;
+      transition:transform .35s cubic-bezier(.16,1,.3,1);
+    }
+    .vp-bc:hover { transform:translateY(-3px); }
+    /* Warm grey-brown card — first card */
+    .vp-bc-green {
+      background:#1D1916;
+      border:1px solid rgba(255,255,255,0.07);
+    }
+    .vp-bc-green .vp-bc-icon {
+      background:var(--green);
+      border:none;
+      color:var(--dark);
+    }
+    .vp-bc-green .vp-bc-title { color:#fff; }
+    .vp-bc-green .vp-bc-desc { color:rgba(196,188,178,0.60); }
+    .vp-bc-green:hover { transform:translateY(-3px); }
+
+    /* Dark card — shade 1: near-black */
+    .vp-bc-dark {
+      background:#0A0A09;
+      border:1px solid rgba(255,255,255,0.06);
+    }
+    /* Dark card — shade 2: warm charcoal */
+    .vp-bc-dark-2 {
+      background:#1C1C1A;
+      border:1px solid rgba(255,255,255,0.09);
+    }
+    /* Light card — shade 1: pure white */
+    .vp-bc-light {
+      background:#FFFFFF;
+      border:1px solid #E0E0DA;
+    }
+    /* Light card — shade 2: warm stone */
+    .vp-bc-light-2 {
+      background:#E8E7E1;
+      border:1px solid #D4D3CC;
+    }
+    /* Photo card — no padding, image fills fully */
+    .vp-bc-photo { padding:0; }
+    .vp-bc-photo img {
+      position:absolute; inset:0; width:100%; height:100%;
+      object-fit:cover; object-position:center;
+      filter:brightness(.88) saturate(.8);
+      transition:transform .7s cubic-bezier(.16,1,.3,1), filter .4s;
+    }
+    .vp-bc-photo:hover img { transform:scale(1.04); filter:brightness(.94) saturate(.88); }
+
+    /* Icon badge — sits at top, text block pushed to bottom via flex */
+    .vp-bc-icon {
+      width:46px; height:46px; border-radius:12px;
+      display:flex; align-items:center; justify-content:center;
+      flex-shrink:0;
+      margin-bottom:auto;
+    }
+    /* All text card types: solid green bg + dark icon */
+    .vp-bc-dark .vp-bc-icon,
+    .vp-bc-dark-2 .vp-bc-icon,
+    .vp-bc-light .vp-bc-icon,
+    .vp-bc-light-2 .vp-bc-icon {
+      background:var(--green);
+      border:none;
+      color:var(--dark);
+    }
+    .vp-bc-title {
+      font-size:1.25rem; font-weight:700; line-height:1.2; margin-bottom:.55rem; margin-top:1.8rem;
+    }
+    .vp-bc-dark .vp-bc-title { color:#fff; }
+    .vp-bc-dark-2 .vp-bc-title { color:rgba(255,255,255,0.92); }
+    .vp-bc-light .vp-bc-title { color:#0A0A09; }
+    .vp-bc-light-2 .vp-bc-title { color:#111110; }
+    .vp-bc-desc { font-size:.85rem; line-height:1.75; max-width:34ch; }
+    .vp-bc-dark .vp-bc-desc { color:rgba(200,200,196,0.75); }
+    .vp-bc-dark-2 .vp-bc-desc { color:rgba(200,200,196,0.65); }
+    .vp-bc-light .vp-bc-desc { color:#555552; }
+    .vp-bc-light-2 .vp-bc-desc { color:#6A6A64; }
+
+    /* ═══════════════════════════════════════════
+       05 · FEATURED PROPERTIES  (light)
+    ═══════════════════════════════════════════ */
+    .featured { background:var(--light); }
+    .section-header { display:flex; flex-direction:column; margin-bottom:2.5rem; }
+    .section-header .h2 { color:var(--text-dark); }
+    .link-more { font-size:.78rem; font-weight:700; color:var(--green); display:flex; align-items:center; gap:.4rem; transition:gap .2s; white-space:nowrap; }
+    .link-more:hover { gap:.7rem; }
+    .props-grid {
+      display:grid;
+      grid-template-columns:1.8fr 1fr 1fr;
+      grid-template-rows:340px 340px;
+      gap:12px;
+    }
+    .prop-card {
+      position:relative; overflow:hidden; border-radius:20px; cursor:pointer;
+      display:flex; flex-direction:column; background:var(--dark);
+    }
+    .prop-card:nth-child(1) { grid-row:span 2; }
+    .prop-card:nth-child(2) { grid-column:span 2; }
+    .prop-img {
+      width:100%; flex:1; min-height:0; object-fit:cover; object-position:center;
+      filter:brightness(.85) saturate(.88);
+      transition:transform .7s cubic-bezier(.16,1,.3,1), filter .4s;
+      display:block;
+    }
+    .prop-card:hover .prop-img { transform:scale(1.04); filter:brightness(.92) saturate(.95); }
+    /* iOS glass info panel — floats over bottom of image */
+    .prop-overlay {
+      position:absolute; bottom:0; left:0; right:0;
+      padding:.85rem 1rem .95rem;
+      background: rgba(10,10,9,0.48);
+      backdrop-filter: blur(28px) saturate(180%);
+      -webkit-backdrop-filter: blur(28px) saturate(180%);
+      border-top: 1px solid rgba(255,255,255,0.10);
+      box-shadow: inset 0 1px 0 rgba(255,255,255,0.07);
+    }
+    .prop-badge-wrap { position:absolute; top:.7rem; left:.7rem; }
+    .prop-head { display:flex; justify-content:space-between; align-items:flex-start; gap:.5rem; margin-bottom:.22rem; }
+    .prop-name { font-size:.95rem; font-weight:700; color:#fff; line-height:1.25; }
+    .prop-price { font-size:.95rem; font-weight:800; color:#fff; white-space:nowrap; }
+    .prop-loc { font-size:.7rem; color:rgba(255,255,255,.42); margin-bottom:.6rem; }
+    .prop-specs-row { display:flex; gap:.9rem; align-items:center; }
+    .prop-spec {
+      display:flex; align-items:center; gap:.28rem;
+      font-size:.68rem; font-weight:600; color:rgba(255,255,255,.48);
+    }
+    .prop-spec svg { opacity:.6; flex-shrink:0; }
+
+    /* ═══════════════════════════════════════════
+       06 · MARKET INSIGHTS  (dark)
+    ═══════════════════════════════════════════ */
+    .insights { background:var(--dark); }
+
+    /* ── Bento grid layout ── */
+    .ins-bento {
+      display:grid;
+      /* Same column ratio as .props-grid so left col = Crestline Reserve card width */
+      grid-template-columns: 1.8fr 1fr 1fr;
+      /* Fixed row sizes prevent animation jitter from causing layout reflow */
+      grid-template-rows: minmax(220px,1fr) minmax(160px,1fr) minmax(130px,auto);
+      grid-template-areas:
+        "text photo1 stat1"
+        "text stat2  photo2"
+        "text stat2  stat3";
+      gap:12px;
+      margin-top:3.5rem;
+      align-items:stretch;
+    }
+
+    /* Left column — table only */
+    .ins-b-text {
+      grid-area:text;
+      padding-right:1.5rem;
+    }
+    .ins-table { width:100%; border-collapse:collapse; margin-top:.5rem; }
+    .ins-table thead th {
+      font-size:.58rem; font-weight:700; letter-spacing:.12em; text-transform:uppercase;
+      color:var(--text-muted); padding:.55rem .75rem; border-bottom:1px solid var(--border-dark);
+      text-align:left;
+    }
+    .ins-table thead th:last-child { color:var(--green); }
+    .ins-table tbody tr { border-bottom:1px solid var(--border-dark); transition:background .2s; }
+    .ins-table tbody tr:hover { background:var(--dark-2); }
+    .ins-table tbody td { padding:.7rem .75rem; font-size:.78rem; white-space:nowrap; }
+    .ins-table thead th { white-space:nowrap; }
+    .ins-market { color:#fff; font-weight:600; }
+    .ins-price  { color:#fff; font-weight:700; }
+    .ins-up     { color:var(--green); font-weight:700; }
+    .ins-down   { color:#D67272; font-weight:700; }
+    .ins-note   { font-size:.6rem; color:var(--text-muted); margin-top:.75rem; }
+
+    /* Photo cells */
+    .ins-b-photo {
+      overflow:hidden;
+      border-radius:var(--radius-lg);
+      min-height:200px;
+    }
+    .ins-b-photo1 { grid-area:photo1; }
+    .ins-b-photo2 { grid-area:photo2; }
+    .ins-b-photo img {
+      width:100%; height:100%;
+      object-fit:cover; display:block;
+      filter:brightness(.8) saturate(.75);
+      transition:transform .7s ease, filter .4s;
+    }
+    .ins-b-photo:hover img { transform:scale(1.03); filter:brightness(.9) saturate(.85); }
+
+    /* Stat cells */
+    .ins-b-stat {
+      border-radius:var(--radius-lg);
+      border:1px solid var(--border-dark);
+      background:var(--dark-2);
+      padding:1.75rem 2rem;
+      display:flex; flex-direction:column; justify-content:flex-end;
+    }
+    .ins-b-stat1 { grid-area:stat1; }
+    .ins-b-stat3 { grid-area:stat3; }
+
+    /* Stat 2 — clear photo background, glass panel on top */
+    .ins-b-stat2 {
+      grid-area:stat2;
+      position:relative;
+      overflow:hidden;
+      padding:0;
+      background:none;
+      border-radius:var(--radius-lg);
+      border:1px solid rgba(255,255,255,0.12);
+    }
+    .ins-b-stat2-bg {
+      position:absolute; inset:0;
+      background-image: url('https://res.cloudinary.com/dbhveldka/image/upload/v1777634944/A_grand_luxury_Hamptons-style_estate_202605011428_uqp6xd.jpg');
+      background-size:cover;
+      background-position:center;
+      filter:brightness(.8) saturate(.85);
+      transform:scale(1.0);
+      transition:transform .8s cubic-bezier(.16,1,.3,1);
+    }
+    .ins-b-stat2:hover .ins-b-stat2-bg { transform:scale(1.04); }
+    /* Wrapper — no blur, just positions content at bottom */
+    .ins-b-stat2-glass {
+      position:relative; z-index:1;
+      height:100%;
+      display:flex; flex-direction:column; justify-content:flex-end;
+      padding:1.2rem;
+    }
+    /* Glass card panel sitting on top of the photo */
+    .ins-b-stat2-panel {
+      background: rgba(12,12,11,0.48);
+      backdrop-filter: blur(24px) saturate(180%);
+      -webkit-backdrop-filter: blur(24px) saturate(180%);
+      border: 1px solid rgba(255,255,255,0.13);
+      border-radius: var(--radius);
+      padding: 1.4rem 1.6rem;
+      box-shadow: inset 0 1px 0 rgba(255,255,255,0.08), 0 8px 32px rgba(0,0,0,0.32);
+    }
+
+    .ins-b-num {
+      font-size:clamp(3.5rem,5.5vw,6.5rem);
+      font-weight:800; letter-spacing:-.05em; line-height:.9;
+      color:#fff; margin-bottom:.6rem;
+      /* Tabular nums keep character widths stable during count animation */
+      font-variant-numeric: tabular-nums;
+      /* Contain layout changes to this element only */
+      contain: layout;
+    }
+    .ins-b-stat3 .ins-b-num { color:var(--green); }
+
+    .ins-b-slbl {
+      font-size:.55rem; font-weight:700; letter-spacing:.16em; text-transform:uppercase;
+      color:var(--green); margin-bottom:.5rem;
+    }
+    .ins-b-sdesc {
+      font-size:.78rem; color:var(--text-muted); line-height:1.65;
+    }
+
+
+    /* ═══════════════════════════════════════════
+       10 · HOW IT WORKS  (dark)
+    ═══════════════════════════════════════════ */
+    .how { background:var(--dark); position:relative; overflow:hidden; }
+    .how-bg { position:absolute; inset:0; background:url('https://res.cloudinary.com/dbhveldka/image/upload/v1777456546/The_process_tjac2t.jpg') center/cover no-repeat; opacity:.40; }
+    .how-inner { position:relative; z-index:2; }
+    .how-header { display:flex; flex-direction:column; margin-bottom:4rem; }
+    .how-header .h2 { color:#fff; }
+    .how-header-sub { font-size:.92rem; color:var(--text-light2); max-width:40ch; line-height:1.75; }
+    /* Inner row — aligns h2 top with subtitle top across all section headers */
+    .h2-row { display:flex; justify-content:space-between; align-items:flex-start; gap:2rem; }
+    .steps-grid { display:grid; grid-template-columns:repeat(4,1fr); gap:16px; }
+    .step-card {
+      background: rgba(12,12,11,0.52);
+      backdrop-filter: blur(28px) saturate(180%);
+      -webkit-backdrop-filter: blur(28px) saturate(180%);
+      border: 1px solid rgba(255,255,255,0.13);
+      border-radius: 20px;
+      padding: 2.2rem 2rem;
+      box-shadow: inset 0 1px 0 rgba(255,255,255,0.09), 0 8px 32px rgba(0,0,0,0.28);
+      transition: border-color .3s, transform .3s cubic-bezier(.16,1,.3,1);
+    }
+    .step-card:hover { border-color:rgba(196,239,61,0.38); transform:translateY(-3px); }
+    .step-number {
+      display:block; width:130px; height:auto;
+      margin-bottom:1.4rem; overflow:visible;
+    }
+    .step-num-text {
+      font-family:'Manrope',sans-serif;
+      font-weight:800;
+      fill:#111110;
+      stroke:var(--green);
+      stroke-width:1.8;
+      stroke-linejoin:round;
+      paint-order:stroke fill;
+      transition:fill .3s ease;
+    }
+    .step-card:hover .step-num-text {
+      fill:var(--green);
+    }
+    .step-title { font-size:1rem; font-weight:700; color:#fff; margin-bottom:.6rem; }
+    .step-desc { font-size:.83rem; color:var(--text-light2); line-height:1.75; }
+
+    /* ═══════════════════════════════════════════
+       11 · TESTIMONIALS  (light)
+    ═══════════════════════════════════════════ */
+    /* ── TESTIMONIALS SLIDER ── */
+    .testimonials { background:var(--light); }
+    .testi-head { margin-bottom:2.8rem; }
+
+    /* Outer shell — adds horizontal padding so card has breathing room */
+    .testi-outer {
+      position:relative;
+    }
+    /* The visible rounded card */
+    .testi-card-frame {
+      border-radius:20px; overflow:hidden;
+      box-shadow:0 8px 48px rgba(0,0,0,0.14), 0 2px 8px rgba(0,0,0,0.08);
+      position:relative;
+    }
+    /* Sliding track */
+    .testi-track {
+      display:flex;
+      transition:transform .75s cubic-bezier(.25,.46,.45,.94);
+      will-change:transform;
+    }
+    /* Single slide */
+    .testi-slide {
+      min-width:100%; position:relative;
+      height:clamp(340px,42vw,520px);
+    }
+    .testi-slide-img {
+      position:absolute; inset:0;
+      width:100%; height:100%;
+      object-fit:cover; object-position:center;
+      pointer-events:none;
+    }
+    .testi-slide-dim {
+      position:absolute; inset:0;
+      background:linear-gradient(135deg,
+        rgba(10,10,9,.55) 0%,
+        rgba(10,10,9,.38) 45%,
+        rgba(10,10,9,.62) 100%);
+    }
+    /* Content centered */
+    .testi-slide-body {
+      position:absolute; inset:0;
+      display:flex; flex-direction:column;
+      align-items:center; justify-content:center;
+      padding:3rem clamp(2rem,8vw,9rem);
+      text-align:center; gap:0;
+    }
+    /* Decorative quote glyph */
+    .testi-glyph {
+      font-family:'Manrope',sans-serif; font-size:5rem; font-weight:800;
+      line-height:.6; color:var(--green); margin-bottom:1.2rem;
+      user-select:none; opacity:.9;
+    }
+    .testi-slide-quote {
+      font-size:clamp(1rem,2vw,1.32rem); font-weight:600;
+      color:#fff; line-height:1.65; font-style:italic;
+      max-width:760px; margin:0 auto 1.8rem;
+    }
+    .testi-divider {
+      width:32px; height:2px; background:var(--green);
+      border-radius:2px; margin:0 auto 1.4rem;
+    }
+    .testi-slide-name {
+      font-size:.96rem; font-weight:800; color:#fff; margin-bottom:.25rem;
+    }
+    .testi-slide-role {
+      font-size:.78rem; color:rgba(255,255,255,.58); letter-spacing:.04em;
+    }
+
+    /* Left / right arrows */
+    .testi-arrow {
+      position:absolute; top:50%; transform:translateY(-50%);
+      width:46px; height:46px; border-radius:50%;
+      background:rgba(255,255,255,.14);
+      backdrop-filter:blur(12px) saturate(160%);
+      -webkit-backdrop-filter:blur(12px) saturate(160%);
+      border:1px solid rgba(255,255,255,.22);
+      color:#fff; cursor:pointer; z-index:10;
+      display:flex; align-items:center; justify-content:center;
+      transition:background .2s, transform .2s;
+    }
+    .testi-arrow:hover { background:rgba(255,255,255,.28); transform:translateY(-50%) scale(1.08); }
+    .testi-arrow-prev { left:1.2rem; }
+    .testi-arrow-next { right:1.2rem; }
+
+    /* Progress dots */
+    .testi-dots {
+      display:flex; justify-content:center; gap:.55rem;
+      margin-top:1.6rem;
+    }
+    .testi-dot {
+      width:7px; height:7px; border-radius:50%;
+      background:var(--border-dark); border:none; cursor:pointer; padding:0;
+      transition:background .25s, transform .25s;
+    }
+    .testi-dot.active { background:var(--green); transform:scale(1.5); }
+
+
+    /* ═══════════════════════════════════════════
+       15 · FINAL CTA  (dark + image)
+    ═══════════════════════════════════════════ */
+    .cta-section { position:relative; overflow:hidden; background:var(--dark); }
+    .cta-img-bg { position:absolute; inset:0; background:url('https://res.cloudinary.com/dbhveldka/image/upload/v1777456546/Last_CTA_hhqslg.jpg') center/cover no-repeat; opacity:.35; }
+    .cta-inner { position:relative; z-index:2; text-align:center; padding:100px 2rem; }
+    .cta-title { font-size:clamp(2.4rem,6vw,5rem); font-weight:800; color:#fff; max-width:20ch; margin:1rem auto 1.25rem; line-height:1.05; }
+    .cta-sub { font-size:1rem; color:rgba(255,255,255,.58); max-width:50ch; margin:0 auto 2.5rem; line-height:1.75; }
+    .cta-buttons { display:flex; gap:1rem; justify-content:center; flex-wrap:wrap; }
+    .cta-buttons .btn { flex:0 0 300px; justify-content:center; white-space:nowrap; }
+
+    /* ═══════════════════════════════════════════
+       FOOTER  (Glyphs-style)
+    ═══════════════════════════════════════════ */
+    .footer { background:#0A0A09; position:relative; overflow:hidden; padding:56px 0 0; }
+    .footer-canvas {
+      position:absolute; inset:0;
+      width:100%; height:100%;
+      pointer-events:none;
+      display:block;
+    }
+    /* TOP ROW: logo | 4 nav cols | description */
+    .footer-top {
+      display:grid;
+      grid-template-columns:160px 1fr 220px;
+      gap:2.5rem;
+      padding-bottom:3rem;
+      border-bottom:1px solid rgba(255,255,255,0.07);
+      position:relative; z-index:1;
+    }
+    .footer-logo-col .logo { display:inline-block; margin-bottom:.85rem; }
+    .footer-logo-tagline { font-size:.76rem; color:rgba(255,255,255,0.32); line-height:1.55; }
+    .footer-nav-cols {
+      display:grid; grid-template-columns:repeat(4,1fr); gap:1.5rem; align-items:start;
+    }
+    .footer-col-title {
+      font-size:.58rem; font-weight:700; letter-spacing:.18em; text-transform:uppercase;
+      color:var(--green); margin-bottom:1.1rem;
+    }
+    .footer-nav-col ul { list-style:none; display:flex; flex-direction:column; gap:.55rem; }
+    .footer-nav-col a { font-size:.82rem; color:rgba(255,255,255,0.40); transition:color .2s; }
+    .footer-nav-col a:hover { color:#fff; }
+    .footer-desc-col { display:flex; flex-direction:column; gap:1.2rem; }
+    .footer-desc-text {
+      font-size:.8rem; color:rgba(255,255,255,0.32); line-height:1.75; font-style:italic;
+    }
+    .footer-socials { display:flex; gap:.5rem; }
+    .social-btn {
+      width:32px; height:32px; border-radius:var(--radius-sm);
+      border:1px solid rgba(255,255,255,0.10); display:flex; align-items:center;
+      justify-content:center; font-size:.72rem; font-weight:700;
+      color:rgba(255,255,255,0.28); transition:border-color .2s, color .2s;
+    }
+    .social-btn:hover { border-color:var(--green); color:var(--green); }
+    /* GIANT WORDMARK */
+    .footer-wordmark {
+      position:relative; z-index:1;
+      line-height:.82; overflow:visible;
+      padding:0 0 0 1.6rem; margin-top:.5rem;
+      pointer-events:none; user-select:none;
+    }
+    .footer-wordmark span {
+      font-size:clamp(5rem,19vw,19rem); font-weight:800; letter-spacing:-.03em;
+      color:rgba(255,255,255,0.04); display:block; white-space:nowrap;
+    }
+    /* BOTTOM BAR */
+    .footer-bottom-bar {
+      position:relative; z-index:1;
+      border-top:1px solid rgba(255,255,255,0.06);
+      padding:1.3rem 0;
+    }
+    .footer-bottom-inner {
+      display:flex; justify-content:space-between; align-items:center;
+      flex-wrap:wrap; gap:1rem;
+    }
+    .footer-copy { font-size:.7rem; color:rgba(255,255,255,0.20); }
+    .footer-legal { display:flex; gap:1.5rem; flex-wrap:wrap; }
+    .footer-legal a { font-size:.7rem; color:rgba(255,255,255,0.20); transition:color .2s; }
+    .footer-legal a:hover { color:rgba(255,255,255,0.65); }
+
+    /* ── REVEAL ── */
+    .reveal { opacity:0; transform:translateY(20px); transition:opacity .65s ease, transform .65s ease; }
+    .reveal.visible { opacity:1; transform:none; }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width:1024px) {
+      .props-grid { grid-template-columns:1fr 1fr; grid-template-rows:auto; }
+      .prop-card:nth-child(1) { grid-column:span 2; grid-row:span 1; }
+      .prop-card:nth-child(2) { grid-column:span 1; }
+      .ins-bento { grid-template-columns:1fr 1fr; grid-template-areas: "text text" "photo1 stat1" "stat2 photo2" "stat2 stat3"; grid-template-rows:auto; }
+    }
+    @media (max-width:768px) {
+      .header-nav { display:none; }
+      .section-pad { padding:56px 0; }
+      .vp-bento { grid-template-columns:1fr 1fr; grid-template-rows:260px 260px 260px; }
+      .steps-grid { grid-template-columns:1fr 1fr; }
+      .props-grid { grid-template-columns:1fr; }
+      .prop-card:nth-child(1) { grid-column:span 1; grid-row:span 1; }
+      .prop-card:nth-child(2) { grid-column:span 1; }
+      .ins-bento { grid-template-columns:1fr; grid-template-areas: "text" "photo1" "stat1" "stat2" "photo2" "stat3"; }
+      .search-bar { flex-direction:column; }
+      .search-field { border-right:none; border-bottom:1px solid var(--border-dark); }
+      .search-cta { padding:.5rem 0 0; }
+      .search-cta .btn { width:100%; justify-content:center; }
+    }
+    @media (max-width:480px) {
+      .vp-bento, .steps-grid { grid-template-columns:1fr; }
+      .vp-bento { grid-template-rows:auto; }
+      .vp-bc { height:280px; }
+    }
+    /* ── MODAL ── */
+    .modal-overlay {
+      position:fixed; inset:0; z-index:500;
+      background:rgba(0,0,0,0.60); backdrop-filter:blur(10px) saturate(150%);
+      display:flex; align-items:center; justify-content:center; padding:1rem;
+      opacity:0; pointer-events:none; transition:opacity .3s;
+    }
+    .modal-overlay.open { opacity:1; pointer-events:auto; }
+    .modal-box {
+      background:var(--dark-2); border:1px solid var(--border-dark);
+      border-radius:24px; padding:2.5rem; width:100%; max-width:420px;
+      box-shadow:0 32px 100px rgba(0,0,0,0.5), inset 0 1px 0 rgba(255,255,255,0.06);
+      transform:translateY(24px) scale(.97);
+      transition:transform .4s cubic-bezier(.16,1,.3,1);
+      position:relative;
+    }
+    .modal-overlay.open .modal-box { transform:translateY(0) scale(1); }
+    .modal-close {
+      position:absolute; top:1.1rem; right:1.1rem;
+      width:32px; height:32px; border-radius:50%; border:none; cursor:pointer;
+      background:var(--dark-3); color:var(--text-muted);
+      font-size:1rem; display:flex; align-items:center; justify-content:center;
+      transition:background .2s, color .2s;
+    }
+    .modal-close:hover { background:var(--border-dark); color:#fff; }
+    .modal-title { font-size:1.35rem; font-weight:800; color:#fff; margin-bottom:.35rem; }
+    .modal-sub { font-size:.84rem; color:var(--text-light2); line-height:1.65; margin-bottom:1.8rem; }
+    .mf-field { display:flex; flex-direction:column; gap:.35rem; margin-bottom:1rem; }
+    .mf-label { font-size:.62rem; font-weight:700; text-transform:uppercase; letter-spacing:.12em; color:var(--text-muted); }
+    .mf-input, .mf-select {
+      background:var(--dark-3); border:1.5px solid var(--border-dark);
+      border-radius:12px; padding:.8rem 1rem;
+      font-family:'Manrope',sans-serif; font-size:.9rem; font-weight:500;
+      color:#fff; outline:none; transition:border-color .2s; width:100%;
+    }
+    .mf-input::placeholder { color:rgba(255,255,255,.25); }
+    .mf-input:focus, .mf-select:focus { border-color:var(--green); }
+    .mf-select option { background:var(--dark-3); }
+    .modal-submit { width:100%; justify-content:center; margin-top:.5rem; font-size:.9rem; padding:1rem 2rem; }
+    .modal-success { display:none; text-align:center; padding:1rem 0; }
+    .modal-success-icon { width:52px; height:52px; border-radius:50%; background:var(--green-bg); border:2px solid var(--green); display:flex; align-items:center; justify-content:center; margin:0 auto 1rem; color:var(--green); }
+    .modal-success h4 { font-size:1.2rem; font-weight:800; color:#fff; margin-bottom:.4rem; }
+    .modal-success p { font-size:.84rem; color:var(--text-light2); line-height:1.65; }
+
+    /* ── MODAL TABS ── */
+    .modal-tabs {
+      display:flex; gap:0; margin-bottom:1.6rem;
+      background:var(--dark-3); border-radius:10px; padding:4px;
+    }
+    .modal-tab {
+      flex:1; padding:.55rem .75rem; border:none; border-radius:7px;
+      background:transparent; color:var(--text-muted);
+      font-family:'Manrope',sans-serif; font-size:.78rem; font-weight:700;
+      cursor:pointer; transition:background .2s, color .2s; letter-spacing:.03em;
+    }
+    .modal-tab.active { background:var(--dark-2); color:#fff; box-shadow:0 1px 6px rgba(0,0,0,.35); }
+    .modal-panel { display:none; }
+    .modal-panel.active { display:block; }
+
+  </style>
+</head>
+<body>
+
+<!-- ───────────────────────────────────
+     HEADER
+─────────────────────────────────── -->
+<header class="header" id="header">
+  <div class="header-inner">
+    <a href="#" class="logo">Dom<span>aine</span></a>
+    <nav class="header-nav">
+      <a href="#properties">Properties</a>
+      <a href="#insights">Market Data</a>
+      <a href="#how-it-works">How It Works</a>
+    </nav>
+    <button class="btn btn-green btn-sm" onclick="openModal('call')">Schedule a Call</button>
+  </div>
+</header>
+
+<!-- ───────────────────────────────────
+     01 · HERO
+─────────────────────────────────── -->
+<section class="hero">
+  <div class="hero-bg">
+    <video
+      class="hero-video"
+      src="https://res.cloudinary.com/dbhveldka/video/upload/v1777550435/video_hero_atgpey.mp4"
+      autoplay
+      muted
+      loop
+      playsinline
+      preload="auto"
+>
+    </video>
+    <div class="hero-overlay"></div>
+
+  </div>
+  <div class="hero-content">
+    <div class="container">
+      <div class="hero-pre">
+        <span class="badge badge-glass">Luxury Real Estate</span>
+        <span class="hero-label">US Market &middot; 38 Active Markets</span>
+      </div>
+
+      <h1 class="h1 hero-title reveal">
+        Find Where<br><em>You Belong.</em>
+      </h1>
+      <p class="hero-sub reveal">Curated properties across America's most sought-after addresses — matched to your life, not just your budget.</p>
+
+      <div class="search-bar reveal">
+        <div class="search-field">
+          <label class="search-label">Location</label>
+          <input type="text" class="search-input" placeholder="City, neighborhood, zip...">
+        </div>
+        <div class="search-field">
+          <label class="search-label">Price Range</label>
+          <select class="search-select">
+            <option value="">Any</option>
+            <option>$1M – $3M</option>
+            <option>$3M – $7M</option>
+            <option>$7M – $15M</option>
+            <option>$15M+</option>
+          </select>
+        </div>
+        <div class="search-field">
+          <label class="search-label">Property Type</label>
+          <select class="search-select">
+            <option value="">All Types</option>
+            <option>Penthouse</option>
+            <option>Villa</option>
+            <option>Estate</option>
+            <option>Townhouse</option>
+            <option>Waterfront</option>
+          </select>
+        </div>
+        <div class="search-field">
+          <label class="search-label">Bedrooms</label>
+          <select class="search-select">
+            <option value="">Any</option>
+            <option>2+</option><option>3+</option><option>4+</option><option>5+</option>
+          </select>
+        </div>
+        <div class="search-cta">
+          <a href="#" class="btn btn-green btn-lg">Search</a>
+        </div>
+      </div>
+  </div>
+</section>
+
+<!-- ───────────────────────────────────
+     04 · VALUE PROPS  (dark)
+─────────────────────────────────── -->
+<section class="value-props section-pad">
+  <div class="container">
+    <div class="value-props-header reveal">
+      <span class="eyebrow eyebrow-dark">What Domaine Offers</span>
+      <div class="h2-row">
+        <h2 class="h2">Intelligence at every step of your search.</h2>
+        <p class="value-props-sub">A full-service platform built for buyers, sellers, and investors who make decisions based on data — not hope.</p>
+      </div>
+    </div>
+    <!-- Bento: Row 1 — Dark | Light | Photo -->
+    <div class="vp-bento">
+      <div class="vp-bc vp-bc-green reveal">
+        <div class="vp-bc-icon">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg>
+        </div>
+        <h3 class="vp-bc-title">AI-Powered Match Engine</h3>
+        <p class="vp-bc-desc">Our model learns from your preferences to surface properties — including off-market listings — you'd never find scrolling alone.</p>
+      </div>
+
+      <div class="vp-bc vp-bc-light reveal">
+        <div class="vp-bc-icon">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+        </div>
+        <h3 class="vp-bc-title">Real-Time Market Intelligence</h3>
+        <p class="vp-bc-desc">Live pricing trends, appreciation data, days-on-market analytics, and comparable sale histories — institutional data made accessible.</p>
+      </div>
+
+      <div class="vp-bc vp-bc-photo reveal">
+        <img src="https://res.cloudinary.com/dbhveldka/image/upload/v1777456546/1_hwgafr.jpg" alt="Luxury estate — contemporary architecture">
+      </div>
+
+      <!-- Row 2 — Photo | Dark | Light -->
+      <div class="vp-bc vp-bc-photo reveal">
+        <img src="https://res.cloudinary.com/dbhveldka/image/upload/v1777456546/2_joh1op.jpg" alt="Clifftop estate — oceanfront">
+      </div>
+
+      <div class="vp-bc vp-bc-dark-2 reveal">
+        <div class="vp-bc-icon">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+        </div>
+        <h3 class="vp-bc-title">Off-Market Network</h3>
+        <p class="vp-bc-desc">Private sellers, estate attorneys, and luxury developers share listings selectively through our network — before they reach the MLS.</p>
+      </div>
+
+      <div class="vp-bc vp-bc-light-2 reveal">
+        <div class="vp-bc-icon">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+        </div>
+        <h3 class="vp-bc-title">Verified Listing Data</h3>
+        <p class="vp-bc-desc">Every property is verified for accuracy, completeness, and legal standing. Photos authenticated, disclosures digitized, ownership cross-referenced.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ───────────────────────────────────
+     05 · FEATURED PROPERTIES  (light)
+─────────────────────────────────── -->
+<section class="featured section-pad" id="properties">
+  <div class="container">
+    <div class="section-header reveal">
+      <span class="eyebrow">Featured Listings</span>
+      <div class="h2-row">
+        <h2 class="h2">Curated for this week.</h2>
+      </div>
+    </div>
+    <div class="props-grid" id="props-grid-inner">
+      <div class="prop-card reveal">
+        <img src="https://res.cloudinary.com/dbhveldka/image/upload/v1777456546/Crestline_Reserve_ry637e.jpg" class="prop-img" alt="Crestline Reserve, Malibu">
+        <div class="prop-badge-wrap"><span class="badge badge-glass">Off-Market</span></div>
+        <div class="prop-overlay">
+          <div class="prop-head">
+            <h3 class="prop-name">Crestline Reserve</h3>
+            <span class="prop-price">$12.4M</span>
+          </div>
+          <p class="prop-loc">Malibu, California</p>
+          <div class="prop-specs-row">
+            <span class="prop-spec"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 20h20M4 20V10l8-6 8 6v10"/><path d="M9 20v-6h6v6"/></svg>5 bd</span>
+            <span class="prop-spec"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 12h16M4 12V7a1 1 0 011-1h3v6"/><path d="M4 12v5a2 2 0 002 2h12a2 2 0 002-2v-5"/></svg>6 ba</span>
+            <span class="prop-spec"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="1"/><path d="M3 9h18M9 21V9"/></svg>7,200 ft²</span>
+          </div>
+        </div>
+      </div>
+      <div class="prop-card reveal">
+        <img src="https://res.cloudinary.com/dbhveldka/image/upload/v1777456546/Aspen_Ridge_vwsij6.jpg" class="prop-img" alt="Aspen Ridge, Aspen Colorado">
+        <div class="prop-overlay">
+          <div class="prop-head">
+            <h3 class="prop-name">Aspen Ridge</h3>
+            <span class="prop-price">$6.2M</span>
+          </div>
+          <p class="prop-loc">Aspen, Colorado</p>
+          <div class="prop-specs-row">
+            <span class="prop-spec"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 20h20M4 20V10l8-6 8 6v10"/><path d="M9 20v-6h6v6"/></svg>6 bd</span>
+            <span class="prop-spec"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 12h16M4 12V7a1 1 0 011-1h3v6"/><path d="M4 12v5a2 2 0 002 2h12a2 2 0 002-2v-5"/></svg>7 ba</span>
+            <span class="prop-spec"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="1"/><path d="M3 9h18M9 21V9"/></svg>9,100 ft²</span>
+          </div>
+        </div>
+      </div>
+      <div class="prop-card reveal">
+        <img src="https://res.cloudinary.com/dbhveldka/image/upload/v1777456546/Hudson_Apex_v4quuk.jpg" class="prop-img" alt="Hudson Apex, Tribeca New York">
+        <div class="prop-badge-wrap"><span class="badge badge-glass">New</span></div>
+        <div class="prop-overlay">
+          <div class="prop-head">
+            <h3 class="prop-name">Hudson Apex</h3>
+            <span class="prop-price">$8.7M</span>
+          </div>
+          <p class="prop-loc">Tribeca, New York</p>
+          <div class="prop-specs-row">
+            <span class="prop-spec"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 20h20M4 20V10l8-6 8 6v10"/><path d="M9 20v-6h6v6"/></svg>4 bd</span>
+            <span class="prop-spec"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 12h16M4 12V7a1 1 0 011-1h3v6"/><path d="M4 12v5a2 2 0 002 2h12a2 2 0 002-2v-5"/></svg>4.5 ba</span>
+            <span class="prop-spec"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="1"/><path d="M3 9h18M9 21V9"/></svg>4,800 ft²</span>
+          </div>
+        </div>
+      </div>
+      <div class="prop-card reveal">
+        <img src="https://res.cloudinary.com/dbhveldka/image/upload/v1777456546/Biscayne_Pinnacle_mjczip.jpg" class="prop-img" alt="Biscayne Pinnacle, Miami Beach Florida">
+        <div class="prop-overlay">
+          <div class="prop-head">
+            <h3 class="prop-name">Biscayne Pinnacle</h3>
+            <span class="prop-price">$4.9M</span>
+          </div>
+          <p class="prop-loc">Miami Beach, Florida</p>
+          <div class="prop-specs-row">
+            <span class="prop-spec"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M2 20h20M4 20V10l8-6 8 6v10"/><path d="M9 20v-6h6v6"/></svg>3 bd</span>
+            <span class="prop-spec"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 12h16M4 12V7a1 1 0 011-1h3v6"/><path d="M4 12v5a2 2 0 002 2h12a2 2 0 002-2v-5"/></svg>3.5 ba</span>
+            <span class="prop-spec"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="1"/><path d="M3 9h18M9 21V9"/></svg>3,200 ft²</span>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div style="text-align:center;margin-top:3rem;">
+      <a href="#" class="btn btn-green btn-lg">Browse All Properties</a>
+    </div>
+  </div>
+</section>
+
+<!-- ───────────────────────────────────
+     06 · MARKET INSIGHTS  (dark)
+─────────────────────────────────── -->
+<section class="insights section-pad" id="insights">
+  <div class="container">
+
+    <!-- Section header — consistent with other sections -->
+    <div class="value-props-header reveal">
+      <span class="eyebrow eyebrow-dark">Market Intelligence</span>
+      <div class="h2-row">
+        <h2 class="h2">Know the market before you move.</h2>
+        <p class="value-props-sub">Domaine's data team tracks every luxury transaction across 38 US markets — giving clients a measurable edge before properties ever appear publicly.</p>
+      </div>
+    </div>
+
+    <div class="ins-bento reveal">
+
+      <!-- ── Col 1: Data table ── -->
+      <div class="ins-b-text">
+        <div>
+          <table class="ins-table">
+            <thead>
+              <tr><th>Market</th><th>Med. Price</th><th>YoY</th></tr>
+            </thead>
+            <tbody>
+              <tr><td class="ins-market">Malibu, CA</td><td class="ins-price">$4.8M</td><td class="ins-up">+11.3%</td></tr>
+              <tr><td class="ins-market">Tribeca, NY</td><td class="ins-price">$6.2M</td><td class="ins-up">+7.9%</td></tr>
+              <tr><td class="ins-market">Miami Beach</td><td class="ins-price">$3.1M</td><td class="ins-up">+14.2%</td></tr>
+              <tr><td class="ins-market">Aspen, CO</td><td class="ins-price">$5.4M</td><td class="ins-down">-2.1%</td></tr>
+              <tr><td class="ins-market">Greenwich, CT</td><td class="ins-price">$2.9M</td><td class="ins-up">+6.4%</td></tr>
+              <tr><td class="ins-market">The Hamptons</td><td class="ins-price">$3.7M</td><td class="ins-up">+9.1%</td></tr>
+              <tr><td class="ins-market">Palm Beach</td><td class="ins-price">$5.1M</td><td class="ins-up">+12.7%</td></tr>
+            </tbody>
+          </table>
+          <p class="ins-note">Q1 2026 &middot; Domaine Analytics</p>
+        </div>
+      </div>
+
+      <!-- ── Photo 1: interior ── -->
+      <div class="ins-b-photo ins-b-photo1">
+        <img src="https://res.cloudinary.com/dbhveldka/image/upload/v1777630348/Interior_design_photography_of_an_202605011312_pmtfd8.jpg" alt="Luxury interior">
+      </div>
+
+      <!-- ── Stat 1: +9.7% (right top, tall) ── -->
+      <div class="ins-b-stat ins-b-stat1">
+        <div class="ins-b-num" data-count="9.7" data-prefix="+" data-suffix="%">+9.7%</div>
+        <p class="ins-b-slbl">Projected Appreciation</p>
+        <p class="ins-b-sdesc">Top-tier US luxury markets through end of 2026, driven by constrained supply and record UHNW demand.</p>
+      </div>
+
+      <!-- ── Stat 2: 47 days — clear photo bg, glass panel on top ── -->
+      <div class="ins-b-stat2">
+        <div class="ins-b-stat2-bg"></div>
+        <div class="ins-b-stat2-glass">
+          <div class="ins-b-stat2-panel">
+            <div class="ins-b-num" data-count="47">47</div>
+            <p class="ins-b-slbl">Avg. Days on Market</p>
+            <p class="ins-b-sdesc">Properties above $3M are moving 22% faster than the same period last year. Data-backed decisions are the differentiator.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- ── Photo 2: exterior ── -->
+      <div class="ins-b-photo ins-b-photo2">
+        <img src="https://res.cloudinary.com/dbhveldka/image/upload/v1777634944/Exterior_of_a_luxury_Modern_202605011428_esaymb.jpg" alt="Luxury exterior">
+      </div>
+
+      <!-- ── Stat 3: 34% (right bottom, green) ── -->
+      <div class="ins-b-stat ins-b-stat3">
+        <div class="ins-b-num" data-count="34" data-suffix="%">34%</div>
+        <p class="ins-b-slbl">Off-Market Transactions</p>
+        <p class="ins-b-sdesc">Of all luxury transactions above $5M occur entirely off-market. Domaine's network puts you in that conversation first.</p>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ───────────────────────────────────
+     10 · HOW IT WORKS  (dark)
+─────────────────────────────────── -->
+<section class="how section-pad" id="how-it-works">
+  <div class="how-bg"></div>
+  <div class="how-inner">
+    <div class="container">
+      <div class="how-header reveal">
+        <span class="eyebrow eyebrow-dark">The Process</span>
+        <div class="h2-row">
+          <h2 class="h2">From first search<br>to signed closing.</h2>
+          <p class="how-header-sub">Four focused steps. One seamless experience. No unnecessary intermediaries at any stage.</p>
+        </div>
+      </div>
+      <div class="steps-grid">
+        <div class="step-card reveal">
+          <svg class="step-number" viewBox="0 0 148 100" xmlns="http://www.w3.org/2000/svg">
+            <text class="step-num-text" x="4" y="90" font-family="Manrope,sans-serif" font-size="92" font-weight="800" paint-order="stroke fill">01</text>
+          </svg>
+          <h3 class="step-title">Define Your Search</h3>
+          <p class="step-desc">Set your parameters — location, price, lifestyle requirements, investment goals. Our onboarding takes 8 minutes and informs everything that follows.</p>
+        </div>
+        <div class="step-card reveal">
+          <svg class="step-number" viewBox="0 0 148 100" xmlns="http://www.w3.org/2000/svg">
+            <text class="step-num-text" x="4" y="90" font-family="Manrope,sans-serif" font-size="92" font-weight="800" paint-order="stroke fill">02</text>
+          </svg>
+          <h3 class="step-title">Receive Your Match Report</h3>
+          <p class="step-desc">Within 24 hours, your advisor delivers a curated selection of on- and off-market properties matched to your profile — with full context.</p>
+        </div>
+        <div class="step-card reveal">
+          <svg class="step-number" viewBox="0 0 148 100" xmlns="http://www.w3.org/2000/svg">
+            <text class="step-num-text" x="4" y="90" font-family="Manrope,sans-serif" font-size="92" font-weight="800" paint-order="stroke fill">03</text>
+          </svg>
+          <h3 class="step-title">Tour &amp; Decide</h3>
+          <p class="step-desc">Schedule private viewings on your timeline. Your advisor accompanies every tour, providing live market context in real time.</p>
+        </div>
+        <div class="step-card reveal">
+          <svg class="step-number" viewBox="0 0 148 100" xmlns="http://www.w3.org/2000/svg">
+            <text class="step-num-text" x="4" y="90" font-family="Manrope,sans-serif" font-size="92" font-weight="800" paint-order="stroke fill">04</text>
+          </svg>
+          <h3 class="step-title">Offer, Negotiate, Close</h3>
+          <p class="step-desc">We manage offer strategy, counteroffers, inspections, and title — keeping you fully informed without overwhelming you at every turn.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ───────────────────────────────────
+     11 · TESTIMONIALS  (light)
+─────────────────────────────────── -->
+<section class="testimonials section-pad">
+  <div class="container">
+    <div class="testi-head reveal">
+      <span class="eyebrow">Client Experiences</span>
+      <h2 class="h2" style="color:var(--text-dark)">Clients who decided with clarity.</h2>
+    </div>
+
+    <div class="testi-outer reveal">
+      <!-- Rounded card frame with overflow:hidden -->
+      <div class="testi-card-frame">
+
+        <div class="testi-track" id="testiTrack">
+
+          <!-- ── Slide 1 ── -->
+          <div class="testi-slide">
+            <img class="testi-slide-img" src="https://res.cloudinary.com/dbhveldka/image/upload/v1777536471/Luxury_kitchen_interior__massive_Calacatta_202604301105_tgvomc.jpg" alt="">
+            <div class="testi-slide-dim"></div>
+            <div class="testi-slide-body">
+              <div class="testi-glyph">"</div>
+              <p class="testi-slide-quote">The market data embedded in each listing made our decision effortless. We knew exactly what we were buying and why the price was fair. Closed in 19 days.</p>
+              <div class="testi-divider"></div>
+              <p class="testi-slide-name">Marcus Thornton</p>
+              <p class="testi-slide-role">Purchased in West Village, NY &middot; $7.3M</p>
+            </div>
+          </div>
+
+          <!-- ── Slide 2 ── -->
+          <div class="testi-slide">
+            <img class="testi-slide-img" src="https://res.cloudinary.com/dbhveldka/image/upload/v1777536470/Interior_of_a_massive_luxury_202604301104_nw6tjq.jpg" alt="">
+            <div class="testi-slide-dim"></div>
+            <div class="testi-slide-body">
+              <div class="testi-glyph">"</div>
+              <p class="testi-slide-quote">Our advisor understood what we were looking for before we spoke. The off-market listing she surfaced wasn't on any other platform. That property is now our primary residence.</p>
+              <div class="testi-divider"></div>
+              <p class="testi-slide-name">Serena &amp; David Okafor</p>
+              <p class="testi-slide-role">Purchased in Malibu, CA &middot; $11.9M</p>
+            </div>
+          </div>
+
+          <!-- ── Slide 3 ── -->
+          <div class="testi-slide">
+            <img class="testi-slide-img" src="https://res.cloudinary.com/dbhveldka/image/upload/v1777536470/Interior_design_photography_of_a_202604301056_hcvyuk.jpg" alt="">
+            <div class="testi-slide-dim"></div>
+            <div class="testi-slide-body">
+              <div class="testi-glyph">"</div>
+              <p class="testi-slide-quote">As a foreign national buyer, the process intimidated me. Domaine handled every regulatory detail and structured our financing elegantly. I've now closed three times through their platform.</p>
+              <div class="testi-divider"></div>
+              <p class="testi-slide-name">Henrik Johansson</p>
+              <p class="testi-slide-role">Purchased in Miami Beach, FL &middot; $4.2M</p>
+            </div>
+          </div>
+
+          <!-- ── Slide 4 ── -->
+          <div class="testi-slide">
+            <img class="testi-slide-img" src="https://res.cloudinary.com/dbhveldka/image/upload/v1777536469/Interior_design_of_a_luxury_202604301104_jgwppq.jpg" alt="">
+            <div class="testi-slide-dim"></div>
+            <div class="testi-slide-body">
+              <div class="testi-glyph">"</div>
+              <p class="testi-slide-quote">I've bought properties across four countries. This was the most transparent, well-documented process I've ever experienced. The platform's comparables and forecasting tools are genuinely best-in-class.</p>
+              <div class="testi-divider"></div>
+              <p class="testi-slide-name">Isabelle &amp; Luca Ferretti</p>
+              <p class="testi-slide-role">Purchased in Tribeca, New York &middot; $9.1M</p>
+            </div>
+          </div>
+
+          <!-- ── Slide 5 ── -->
+          <div class="testi-slide">
+            <img class="testi-slide-img" src="https://res.cloudinary.com/dbhveldka/image/upload/v1777536468/Exterior_shot_of_a_modern_202604301056_uwma98.jpg" alt="">
+            <div class="testi-slide-dim"></div>
+            <div class="testi-slide-body">
+              <div class="testi-glyph">"</div>
+              <p class="testi-slide-quote">We were shown three properties over two days. We bought one. No pressure, no noise — just the right homes, curated precisely to our brief. Domaine is what real estate should feel like.</p>
+              <div class="testi-divider"></div>
+              <p class="testi-slide-name">Priya &amp; Rohan Mehta</p>
+              <p class="testi-slide-role">Purchased in Pacific Heights, CA &middot; $8.4M</p>
+            </div>
+          </div>
+
+          <!-- ── Slide 6 ── -->
+          <div class="testi-slide">
+            <img class="testi-slide-img" src="https://res.cloudinary.com/dbhveldka/image/upload/v1777536467/Architectural_masterpiece_mansion_nestled_in_202604301104_ezh5nj.jpg" alt="">
+            <div class="testi-slide-dim"></div>
+            <div class="testi-slide-body">
+              <div class="testi-glyph">"</div>
+              <p class="testi-slide-quote">Domaine found us a property that checked every box — before we even knew what all those boxes were. Three months after closing, I still feel like I got the better end of the deal.</p>
+              <div class="testi-divider"></div>
+              <p class="testi-slide-name">Caroline &amp; James Whitfield</p>
+              <p class="testi-slide-role">Purchased in Beverly Hills, CA &middot; $14.5M</p>
+            </div>
+          </div>
+
+          <!-- ── Slide 7 ── -->
+          <div class="testi-slide">
+            <img class="testi-slide-img" src="https://res.cloudinary.com/dbhveldka/image/upload/v1777536466/Ultra-luxury_modern_villa_on_a_202604301104_pfvjnn.jpg" alt="">
+            <div class="testi-slide-dim"></div>
+            <div class="testi-slide-body">
+              <div class="testi-glyph">"</div>
+              <p class="testi-slide-quote">Every detail was handled with discretion and precision. From the first conversation to the final walkthrough, the experience matched the caliber of the properties themselves.</p>
+              <div class="testi-divider"></div>
+              <p class="testi-slide-name">Alexandra Voronova</p>
+              <p class="testi-slide-role">Purchased in Miami Beach, FL &middot; $6.8M</p>
+            </div>
+          </div>
+
+        </div><!-- /track -->
+
+        <!-- Navigation arrows (inside the card frame) -->
+        <button class="testi-arrow testi-arrow-prev" id="testiPrev" aria-label="Previous">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><polyline points="15 18 9 12 15 6"/></svg>
+        </button>
+        <button class="testi-arrow testi-arrow-next" id="testiNext" aria-label="Next">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><polyline points="9 18 15 12 9 6"/></svg>
+        </button>
+
+      </div><!-- /card-frame -->
+
+      <!-- Dot indicators -->
+      <div class="testi-dots" id="testiDots"></div>
+
+    </div><!-- /testi-outer -->
+  </div>
+</section>
+
+<!-- ───────────────────────────────────
+     15 · FINAL CTA  (dark)
+─────────────────────────────────── -->
+<section class="cta-section">
+  <div class="cta-img-bg"></div>
+  <div class="cta-inner reveal">
+    <span class="eyebrow eyebrow-dark">Begin Your Search</span>
+    <h2 class="cta-title">The right home is a decision, not a discovery.</h2>
+    <p class="cta-sub">Start with your parameters. We'll do the rest — transparently, precisely, and entirely on your timeline.</p>
+    <div class="cta-buttons">
+      <a href="#" class="btn btn-green btn-lg">Start Your Search</a>
+      <button class="btn btn-outline btn-lg" onclick="openModal('meeting')">Schedule a Consultation</button>
+    </div>
+  </div>
+</section>
+
+<!-- ───────────────────────────────────
+     16 · FOOTER
+─────────────────────────────────── -->
+<footer class="footer" id="footer">
+  <canvas class="footer-canvas" id="footerCanvas" aria-hidden="true"></canvas>
+
+  <div class="container">
+    <div class="footer-top">
+
+      <!-- Logo col -->
+      <div class="footer-logo-col">
+        <a href="#" class="logo">Dom<span>aine</span></a>
+        <p class="footer-logo-tagline">Curated Luxury<br>Real Estate</p>
+      </div>
+
+      <!-- Nav columns -->
+      <div class="footer-nav-cols">
+        <div class="footer-nav-col">
+          <p class="footer-col-title">Properties</p>
+          <ul>
+            <li><a href="#">Villas &amp; Estates</a></li>
+            <li><a href="#">Penthouses</a></li>
+            <li><a href="#">Waterfront</a></li>
+            <li><a href="#">Off-Market</a></li>
+          </ul>
+        </div>
+        <div class="footer-nav-col">
+          <p class="footer-col-title">Platform</p>
+          <ul>
+            <li><a href="#">How It Works</a></li>
+            <li><a href="#">Market Data</a></li>
+            <li><a href="#">AI Matching</a></li>
+            <li><a href="#">Financing</a></li>
+          </ul>
+        </div>
+        <div class="footer-nav-col">
+          <p class="footer-col-title">Company</p>
+          <ul>
+            <li><a href="#">About</a></li>
+            <li><a href="#">Our Advisors</a></li>
+            <li><a href="#">Press</a></li>
+            <li><a href="#">Careers</a></li>
+          </ul>
+        </div>
+        <div class="footer-nav-col">
+          <p class="footer-col-title">Legal</p>
+          <ul>
+            <li><a href="#" onclick="openLegal('privacy');return false;">Privacy Policy</a></li>
+            <li><a href="#" onclick="openLegal('terms');return false;">Terms of Use</a></li>
+            <li><a href="#" onclick="openLegal('fairhousing');return false;">Fair Housing</a></li>
+            <li><a href="mailto:dmca@domainerealty.com">DMCA</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <!-- Description col -->
+      <div class="footer-desc-col">
+        <p class="footer-desc-text">Domaine is a data-driven luxury real estate platform serving buyers, sellers, and investors across America's most sought-after markets.</p>
+        <div class="footer-socials">
+          <a href="https://linkedin.com/company/domaine-realty" target="_blank" rel="noopener" class="social-btn" aria-label="LinkedIn">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M16 8a6 6 0 016 6v7h-4v-7a2 2 0 00-2-2 2 2 0 00-2 2v7h-4v-7a6 6 0 016-6zM2 9h4v12H2z"/><circle cx="4" cy="4" r="2"/></svg>
+          </a>
+          <a href="https://instagram.com/domainerealty" target="_blank" rel="noopener" class="social-btn" aria-label="Instagram">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg>
+          </a>
+          <a href="https://x.com/domainerealty" target="_blank" rel="noopener" class="social-btn" aria-label="X / Twitter">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+          </a>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- Giant wordmark -->
+  <div class="footer-wordmark" aria-hidden="true">
+    <span>Domaine</span>
+  </div>
+
+  <!-- Bottom bar -->
+  <div class="footer-bottom-bar">
+    <div class="container footer-bottom-inner">
+      <p class="footer-copy">&copy; 2026 Domaine Realty Group LLC. All rights reserved. Licensed in all active markets.</p>
+      <div class="footer-legal">
+        <a href="#" onclick="openLegal('privacy');return false;">Privacy</a>
+        <a href="#" onclick="openLegal('terms');return false;">Terms</a>
+        <a href="#" onclick="openLegal('fairhousing');return false;">Fair Housing</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<!-- ── LEGAL MODALS ── -->
+<div id="legalModal" class="modal-overlay" onclick="if(event.target===this)closeLegal()" style="display:none;">
+  <div class="modal-box" style="max-width:640px; max-height:80vh; overflow-y:auto;">
+    <button class="modal-close" onclick="closeLegal()">&#x2715;</button>
+    <div id="legalContent"></div>
+  </div>
+</div>
+
+<!-- ── CONTACT MODAL (tabbed: Callback + Meeting) ── -->
+<div id="callModal" class="modal-overlay" onclick="if(event.target===this)closeModal()">
+  <div class="modal-box">
+    <button class="modal-close" onclick="closeModal()">&#x2715;</button>
+    <span class="eyebrow" style="margin-bottom:.9rem">Get in touch</span>
+
+    <!-- Tab switcher -->
+    <div class="modal-tabs">
+      <button class="modal-tab active" id="tabCall"    onclick="switchTab('call')">Request Callback</button>
+      <button class="modal-tab"        id="tabMeeting" onclick="switchTab('meeting')">Book a Meeting</button>
+    </div>
+
+    <!-- ── Panel: Callback ── -->
+    <div class="modal-panel active" id="panelCall">
+      <h3 class="modal-title">Schedule a Callback</h3>
+      <p class="modal-sub">Leave your details — your dedicated advisor will call at your preferred time.</p>
+      <form id="callForm" onsubmit="handleModalSubmit(event,'callSuccess')">
+        <div class="mf-field">
+          <label class="mf-label">Full Name</label>
+          <input class="mf-input" type="text" placeholder="Your Full Name" required>
+        </div>
+        <div class="mf-field">
+          <label class="mf-label">Phone Number</label>
+          <input class="mf-input" type="tel" placeholder="+1 (312) 847-0000" required>
+        </div>
+        <div class="mf-field">
+          <label class="mf-label">Preferred Time</label>
+          <select class="mf-select">
+            <option value="">Select a time window</option>
+            <option>Morning — 9:00 am to 12:00 pm</option>
+            <option>Afternoon — 12:00 pm to 5:00 pm</option>
+            <option>Evening — 5:00 pm to 8:00 pm</option>
+          </select>
+        </div>
+        <button type="submit" class="btn btn-green modal-submit">Confirm Callback</button>
+      </form>
+      <div class="modal-success" id="callSuccess">
+        <div class="modal-success-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg></div>
+        <h4>We'll be in touch soon</h4>
+        <p>Your advisor will call you within your chosen time window. Thank you.</p>
+      </div>
+    </div>
+
+    <!-- ── Panel: Meeting ── -->
+    <div class="modal-panel" id="panelMeeting">
+      <h3 class="modal-title">Book a Consultation</h3>
+      <p class="modal-sub">Meet your dedicated advisor — virtually or in person at one of our offices.</p>
+      <form id="meetingForm" onsubmit="handleModalSubmit(event,'meetingSuccess')">
+        <div class="mf-field">
+          <label class="mf-label">Full Name</label>
+          <input class="mf-input" type="text" placeholder="Your Full Name" required>
+        </div>
+        <div class="mf-field">
+          <label class="mf-label">Email</label>
+          <input class="mf-input" type="email" placeholder="marcus@example.com" required>
+        </div>
+        <div class="mf-field">
+          <label class="mf-label">Meeting Format</label>
+          <select class="mf-select">
+            <option value="">Choose format</option>
+            <option>Virtual — Zoom or Google Meet</option>
+            <option>In-Person — New York, NY</option>
+            <option>In-Person — Los Angeles, CA</option>
+            <option>In-Person — Miami, FL</option>
+            <option>In-Person — Chicago, IL</option>
+          </select>
+        </div>
+        <div class="mf-field">
+          <label class="mf-label">Preferred Date</label>
+          <input class="mf-input" type="date" required>
+        </div>
+        <div class="mf-field">
+          <label class="mf-label">I'm interested in</label>
+          <select class="mf-select">
+            <option value="">Select intent</option>
+            <option>Buying a property</option>
+            <option>Selling a property</option>
+            <option>Investment portfolio</option>
+            <option>General market advice</option>
+          </select>
+        </div>
+        <button type="submit" class="btn btn-green modal-submit">Confirm Meeting</button>
+      </form>
+      <div class="modal-success" id="meetingSuccess">
+        <div class="modal-success-icon"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"/></svg></div>
+        <h4>Your meeting is booked</h4>
+        <p>You'll receive a confirmation email with all the details shortly.</p>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<script>
+  // Header scroll
+  const hdr = document.getElementById('header');
+  window.addEventListener('scroll', () => hdr.classList.toggle('scrolled', scrollY > 56), { passive: true });
+
+  // ── Hero scroll animation: starts as soon as value-props slides up over hero ──
+  const heroBg = document.querySelector('.hero-bg');
+  window.addEventListener('scroll', () => {
+    if (!heroBg) return;
+    // value-props sits at ~100dvh; animation eases in from first scroll
+    const offset = Math.max(0, scrollY - 40);
+    const progress = Math.min(offset / window.innerHeight, 1);
+    heroBg.style.transform = `scale(${1 + progress * 0.05})`;
+    heroBg.style.opacity = 1 - progress * 0.4;
+  }, { passive: true });
+
+  // ── Video loop — no fade, just loop ──
+  const heroVideo = document.querySelector('.hero-video');
+  if (heroVideo) {
+    heroVideo.loop = true;
+  }
+
+  // ── Legal modals ──
+  const LEGAL = {
+    privacy: {
+      title: 'Privacy Policy',
+      body: `<p style="color:var(--text-muted);font-size:.82rem;line-height:1.8;margin-bottom:1rem"><strong style="color:#fff">Effective date: January 1, 2026</strong></p>
+<p style="color:var(--text-muted);font-size:.82rem;line-height:1.8;margin-bottom:1rem">Domaine Realty Group LLC ("Domaine", "we", "us") is committed to protecting your personal information. This Privacy Policy explains what data we collect, how we use it, and your rights regarding that data.</p>
+<p style="color:var(--green);font-size:.65rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;margin-bottom:.4rem">Data We Collect</p>
+<p style="color:var(--text-muted);font-size:.82rem;line-height:1.8;margin-bottom:1rem">We collect information you provide directly (name, email, phone number, preferences), data generated from your use of the platform (search queries, saved listings, session data), and anonymized analytics data to improve service quality.</p>
+<p style="color:var(--green);font-size:.65rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;margin-bottom:.4rem">How We Use Your Data</p>
+<p style="color:var(--text-muted);font-size:.82rem;line-height:1.8;margin-bottom:1rem">Your data is used to match you with relevant properties, communicate with you regarding your inquiries, improve our platform features, and comply with legal obligations. We do not sell personal data to third parties.</p>
+<p style="color:var(--green);font-size:.65rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;margin-bottom:.4rem">Your Rights</p>
+<p style="color:var(--text-muted);font-size:.82rem;line-height:1.8;margin-bottom:1rem">You have the right to access, correct, or delete your personal data at any time. To exercise these rights, contact us at <a href="mailto:privacy@domainerealty.com" style="color:var(--green)">privacy@domainerealty.com</a>.</p>
+<p style="color:var(--text-muted);font-size:.82rem;line-height:1.8">We use industry-standard encryption and security practices. This policy may be updated; continued use of the platform constitutes acceptance of the current policy.</p>`
+    },
+    terms: {
+      title: 'Terms of Use',
+      body: `<p style="color:var(--text-muted);font-size:.82rem;line-height:1.8;margin-bottom:1rem"><strong style="color:#fff">Effective date: January 1, 2026</strong></p>
+<p style="color:var(--text-muted);font-size:.82rem;line-height:1.8;margin-bottom:1rem">By accessing or using the Domaine platform, you agree to be bound by these Terms of Use. Please read them carefully.</p>
+<p style="color:var(--green);font-size:.65rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;margin-bottom:.4rem">Use of the Platform</p>
+<p style="color:var(--text-muted);font-size:.82rem;line-height:1.8;margin-bottom:1rem">The Domaine platform is provided for informational and transactional purposes related to real estate. You agree to use the platform only for lawful purposes and in a manner that does not infringe the rights of others.</p>
+<p style="color:var(--green);font-size:.65rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;margin-bottom:.4rem">Intellectual Property</p>
+<p style="color:var(--text-muted);font-size:.82rem;line-height:1.8;margin-bottom:1rem">All content on this platform — including listings, data, design, and copy — is the property of Domaine Realty Group LLC or its licensors. Reproduction without express written permission is prohibited.</p>
+<p style="color:var(--green);font-size:.65rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;margin-bottom:.4rem">Disclaimer & Limitation of Liability</p>
+<p style="color:var(--text-muted);font-size:.82rem;line-height:1.8;margin-bottom:1rem">Property listings and market data are provided in good faith but are not guaranteed to be accurate, complete, or current. Domaine is not liable for decisions made on the basis of information presented on this platform.</p>
+<p style="color:var(--text-muted);font-size:.82rem;line-height:1.8">Questions? Contact <a href="mailto:legal@domainerealty.com" style="color:var(--green)">legal@domainerealty.com</a></p>`
+    },
+    fairhousing: {
+      title: 'Fair Housing Statement',
+      body: `<p style="color:var(--text-muted);font-size:.82rem;line-height:1.8;margin-bottom:1.25rem">Domaine Realty Group LLC is committed to the letter and spirit of the Fair Housing Act and all applicable state and local fair housing laws.</p>
+<p style="color:var(--green);font-size:.65rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;margin-bottom:.4rem">Equal Opportunity</p>
+<p style="color:var(--text-muted);font-size:.82rem;line-height:1.8;margin-bottom:1rem">We are pledged to the letter and spirit of U.S. policy for the achievement of equal housing opportunity throughout the nation. We encourage and support an affirmative advertising and marketing program in which there are no barriers to obtaining housing because of race, color, religion, sex, national origin, disability, or familial status.</p>
+<p style="color:var(--green);font-size:.65rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;margin-bottom:.4rem">Our Commitment</p>
+<p style="color:var(--text-muted);font-size:.82rem;line-height:1.8;margin-bottom:1rem">All listings on Domaine are available to qualified buyers regardless of protected class status. Our agents are trained in fair housing compliance and our platform is designed to provide equal access to all users.</p>
+<p style="color:var(--green);font-size:.65rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;margin-bottom:.4rem">Report a Concern</p>
+<p style="color:var(--text-muted);font-size:.82rem;line-height:1.8">If you believe you have experienced housing discrimination, you may file a complaint with the U.S. Department of Housing and Urban Development (HUD) at <a href="https://www.hud.gov/fairhousing" target="_blank" style="color:var(--green)">hud.gov/fairhousing</a> or contact us at <a href="mailto:fairhousing@domainerealty.com" style="color:var(--green)">fairhousing@domainerealty.com</a>.</p>`
+    }
+  };
+
+  function openLegal(key) {
+    const data = LEGAL[key]; if (!data) return;
+    document.getElementById('legalContent').innerHTML =
+      `<h3 style="color:#fff;font-size:1.35rem;font-weight:800;margin-bottom:1.5rem">${data.title}</h3>
+       ${data.body}`;
+    const m = document.getElementById('legalModal');
+    m.style.display = 'flex';
+    document.body.style.overflow = 'hidden';
+    requestAnimationFrame(() => m.classList.add('open'));
+  }
+
+  function closeLegal() {
+    const m = document.getElementById('legalModal');
+    m.classList.remove('open');
+    setTimeout(() => { m.style.display = 'none'; document.body.style.overflow = ''; }, 350);
+  }
+
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') { closeLegal(); } });
+
+  // ── Modal ──
+  function openModal(tab) {
+    document.getElementById('callModal').classList.add('open');
+    document.body.style.overflow = 'hidden';
+    switchTab(tab || 'call');
+  }
+  function closeModal() {
+    document.getElementById('callModal').classList.remove('open');
+    document.body.style.overflow = '';
+    setTimeout(() => {
+      ['callForm','meetingForm'].forEach(id => { const f=document.getElementById(id); if(f){f.reset();f.style.display='';} });
+      ['callSuccess','meetingSuccess'].forEach(id => { const s=document.getElementById(id); if(s) s.style.display='none'; });
+    }, 350);
+  }
+  function switchTab(tab) {
+    ['call','meeting'].forEach(t => {
+      const cap = t[0].toUpperCase() + t.slice(1);
+      document.getElementById('tab'  + cap).classList.toggle('active', t===tab);
+      document.getElementById('panel'+ cap).classList.toggle('active', t===tab);
+    });
+  }
+  function handleModalSubmit(e, successId) {
+    e.preventDefault();
+    e.target.style.display = 'none';
+    document.getElementById(successId).style.display = 'block';
+  }
+
+
+  // Market Insights bento — counter animation on scroll
+  (function() {
+    document.querySelectorAll('.ins-b-num[data-count]').forEach(el => {
+      new IntersectionObserver((entries, obs) => {
+        if (!entries[0].isIntersecting) return;
+        obs.disconnect();
+        const target = parseFloat(el.dataset.count);
+        const suffix = el.dataset.suffix || '';
+        const prefix = el.dataset.prefix || '';
+        const isFloat = String(target).includes('.');
+        const dur = 1200, steps = 40;
+        let step = 0;
+        const interval = setInterval(() => {
+          step++;
+          const val = target * (step / steps);
+          el.textContent = prefix + (isFloat ? val.toFixed(1) : Math.round(val)) + suffix;
+          if (step >= steps) { clearInterval(interval); el.textContent = prefix + target + suffix; }
+        }, dur / steps);
+      }, { threshold: 0.5 }).observe(el);
+    });
+  })();
+
+  // ── Testimonials slider ──
+  (function() {
+    const track  = document.getElementById('testiTrack');
+    const dotsEl = document.getElementById('testiDots');
+    const btnPrev = document.getElementById('testiPrev');
+    const btnNext = document.getElementById('testiNext');
+    if (!track) return;
+
+    const slides = track.querySelectorAll('.testi-slide');
+    const total  = slides.length;
+    let cur = 0, timer;
+
+    // Build dots
+    slides.forEach((_, i) => {
+      const d = document.createElement('button');
+      d.className = 'testi-dot' + (i === 0 ? ' active' : '');
+      d.setAttribute('aria-label', 'Slide ' + (i + 1));
+      d.addEventListener('click', () => { goTo(i); resetTimer(); });
+      dotsEl.appendChild(d);
+    });
+
+    function goTo(n) {
+      cur = ((n % total) + total) % total;
+      track.style.transform = `translateX(-${cur * 100}%)`;
+      dotsEl.querySelectorAll('.testi-dot').forEach((d, i) =>
+        d.classList.toggle('active', i === cur));
+    }
+
+    function resetTimer() {
+      clearInterval(timer);
+      timer = setInterval(() => goTo(cur + 1), 5500);
+    }
+
+    btnPrev.addEventListener('click', () => { goTo(cur - 1); resetTimer(); });
+    btnNext.addEventListener('click', () => { goTo(cur + 1); resetTimer(); });
+
+    // Pause on hover
+    const frame = track.closest('.testi-card-frame');
+    if (frame) {
+      frame.addEventListener('mouseenter', () => clearInterval(timer));
+      frame.addEventListener('mouseleave', resetTimer);
+    }
+
+    // Touch / swipe support
+    let touchX = 0;
+    track.addEventListener('touchstart', e => { touchX = e.touches[0].clientX; }, { passive: true });
+    track.addEventListener('touchend', e => {
+      const dx = e.changedTouches[0].clientX - touchX;
+      if (Math.abs(dx) > 40) { goTo(cur + (dx < 0 ? 1 : -1)); resetTimer(); }
+    }, { passive: true });
+
+    goTo(0);
+    resetTimer();
+  })();
+
+  // Scroll reveal
+  const revealEls = document.querySelectorAll('.reveal');
+  new IntersectionObserver((entries) => {
+    entries.forEach((e, i) => {
+      if (e.isIntersecting) {
+        setTimeout(() => e.target.classList.add('visible'), (i % 5) * 60);
+        this.unobserve(e.target);
+      }
+    });
+  }, { threshold: .08, rootMargin: '0px 0px -30px 0px' }).observe
+    ? (() => {
+        const io = new IntersectionObserver((entries, obs) => {
+          entries.forEach((e, i) => {
+            if (e.isIntersecting) {
+              setTimeout(() => e.target.classList.add('visible'), (i % 5) * 70);
+              obs.unobserve(e.target);
+            }
+          });
+        }, { threshold: .08 });
+        revealEls.forEach(el => io.observe(el));
+      })()
+    : revealEls.forEach(el => el.classList.add('visible'));
+
+  // FAQ accordion
+  function toggleFaq(btn) {
+    const item = btn.parentElement;
+    const isOpen = item.classList.contains('open');
+    document.querySelectorAll('.faq-item.open').forEach(i => i.classList.remove('open'));
+    if (!isOpen) item.classList.add('open');
+  }
+
+  // Mortgage calculator
+  function calcMortgage() {
+    const price = parseFloat(document.getElementById('calcPrice').value.replace(/[^0-9.]/g,'')) || 4500000;
+    const down  = (parseFloat(document.getElementById('calcDown').value.replace(/[^0-9.]/g,'')) || 25) / 100;
+    const n     = (parseInt(document.getElementById('calcTerm').value) || 30) * 12;
+    const r     = .0675 / 12;
+    const P     = price * (1 - down);
+    const mo    = P * (r * Math.pow(1+r,n)) / (Math.pow(1+r,n) - 1);
+    document.getElementById('calcResult').textContent = '$' + Math.round(mo).toLocaleString();
+  }
+  ['calcPrice','calcDown','calcTerm'].forEach(id => {
+    document.getElementById(id).addEventListener('input', calcMortgage);
+    document.getElementById(id).addEventListener('change', calcMortgage);
+  });
+
+  // ── Footer Antigravity — pixel-space canvas port ──
+  // All units in pixels; ring-formation physics faithful to React source.
+  window.addEventListener('load', function() {
+  (function() {
+    const canvas = document.getElementById('footerCanvas');
+    const footer  = document.getElementById('footer');
+    if (!canvas || !footer) return;
+    const ctx = canvas.getContext('2d');
+
+    // ── Config ──
+    const COUNT    = 1100;
+    const RING_R   = 130;   // ring radius, px
+    const MAGNET_R = 170;   // attraction radius, px
+    const FADE_W   = 120;   // visibility falloff band, px
+    const WAVE_S   = 0.4;   // wave speed
+    const WAVE_A   = 16;    // wave amplitude, px
+    const FIELD_S  = 10;    // ring tightness
+    const LERP     = 0.05;
+    const PULSE_S  = 1.4;
+    const P_VAR    = 0.1;
+    const CAP_HL   = 5.5;   // capsule half-length, px
+    const CAP_R    = 1.8;   // capsule half-thickness, px
+    const CR = 196, CG = 239, CB = 61;
+
+    let W=0, H=0, particles=[];
+    let mouseX=0, mouseY=0, inFooter=false;
+    let vmx=0, vmy=0, time=0;
+
+    function build() {
+      particles = [];
+      for (let i=0; i<COUNT; i++) {
+        const hx=Math.random()*W, hy=Math.random()*H;
+        particles.push({ hx,hy, cx:hx,cy:hy,
+          t:Math.random()*100, speed:0.01+Math.random()/200,
+          rro:(Math.random()-.5)*2, angle:Math.random()*Math.PI*2 });
+      }
+    }
+
+    function resize() {
+      const b=footer.getBoundingClientRect();
+      if (!b.width||!b.height) { requestAnimationFrame(resize); return; }
+      W=Math.round(b.width); H=Math.round(b.height);
+      canvas.width=W; canvas.height=H;
+      vmx=W/2; vmy=H/2; build();
+    }
+
+    function pill(x,y,hl,r,ang,alpha) {
+      if (r<0.3) return;
+      ctx.save(); ctx.translate(x,y); ctx.rotate(ang);
+      ctx.fillStyle=`rgba(${CR},${CG},${CB},${alpha.toFixed(3)})`;
+      ctx.beginPath();
+      ctx.arc(-hl,0,r, Math.PI*.5,Math.PI*1.5);
+      ctx.lineTo(hl,-r);
+      ctx.arc(hl,0,r,-Math.PI*.5,Math.PI*.5);
+      ctx.closePath(); ctx.fill(); ctx.restore();
+    }
+
+    function animate() {
+      requestAnimationFrame(animate);
+      time+=0.016;
+      ctx.clearRect(0,0,W,H);
+      if (!particles.length) return;
+
+      // Virtual-mouse target: cursor when on footer, else Lissajous orbit
+      const tx = inFooter ? mouseX : W/2+Math.sin(time*.5)*W*.27;
+      const ty = inFooter ? mouseY : H/2+Math.cos(time)   *H*.27;
+      vmx+=(tx-vmx)*.05; vmy+=(ty-vmy)*.05;
+
+      for (let i=0; i<particles.length; i++) {
+        const p=particles[i];
+        p.t+=p.speed*.5;
+
+        // Distance from HOME to virtual mouse
+        const dxH=p.hx-vmx, dyH=p.hy-vmy;
+        const dH=Math.sqrt(dxH*dxH+dyH*dyH);
+        let tx2=p.hx, ty2=p.hy;
+
+        if (dH<MAGNET_R) {
+          // Pull onto ring (matches React source)
+          const ang=Math.atan2(dyH,dxH);
+          const wave=Math.sin(p.t*WAVE_S+ang)*(.5*WAVE_A);
+          const dev=p.rro*(5/(FIELD_S+.1));
+          const curR=RING_R+wave+dev;
+          tx2=vmx+curR*Math.cos(ang);
+          ty2=vmy+curR*Math.sin(ang);
+        }
+
+        // Lerp
+        p.cx+=(tx2-p.cx)*LERP;
+        p.cy+=(ty2-p.cy)*LERP;
+
+        // Orient capsule toward virtual mouse
+        const dxC=p.cx-vmx, dyC=p.cy-vmy;
+        const want=Math.atan2(dyC,dxC)+Math.PI*.5;
+        let da=want-p.angle;
+        if (da>Math.PI)  da-=Math.PI*2;
+        if (da<-Math.PI) da+=Math.PI*2;
+        p.angle+=da*.1;
+
+        // Scale & alpha from ring distance
+        const dC=Math.sqrt(dxC*dxC+dyC*dyC);
+        const dfr=Math.abs(dC-RING_R);
+        const sf=Math.max(0,Math.min(1,1-dfr/FADE_W));
+        const fs=sf*(0.8+Math.sin(p.t*PULSE_S)*.2*P_VAR);
+        if (fs>0.02) pill(p.cx,p.cy,CAP_HL*fs,CAP_R*fs,p.angle,Math.min(.9,sf*.88+.04));
+      }
+    }
+
+    window.addEventListener('mousemove',function(e){
+      const b=footer.getBoundingClientRect();
+      const x=e.clientX-b.left, y=e.clientY-b.top;
+      if(x>=0&&x<=b.width&&y>=0&&y<=b.height){mouseX=x;mouseY=y;inFooter=true;}
+      else inFooter=false;
+    },{passive:true});
+
+    new ResizeObserver(resize).observe(footer);
+    resize();
+    animate();
+  })();
+  }); // window load
+</script>
+</body>
+</html>
